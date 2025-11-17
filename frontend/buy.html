@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buy Crop – Farmex</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>if (!localStorage.getItem('token')) window.location.href='login.html';</script>
+
+<header>
+  <h1>Available Crops</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="sell.html">Sell Crop</a>
+    <a href="cart.html">Cart</a>
+    <button id="logoutBtn">Logout</button>
+  </nav>
+</header>
+
+<main>
+  <input type="text" id="searchBar" placeholder="Search crops..." class="search-input">
+  <select id="sortOptions">
+  <option value="default">Sort By</option>
+  <option value="low-high">Price: Low to High</option>
+  <option value="high-low">Price: High to Low</option>
+  <option value="quantity">Quantity: High to Low</option>
+  <option value="latest">Latest First</option>
+</select><br>
+  <select id="categoryFilter">
+  <option value="">All Crops</option>
+  <option value="Vegetables">Vegetables</option>
+  <option value="Fruits">Fruits</option>
+  <option value="Grains">Grains</option>
+  </select>
+  <div id="cropList" class="crop-container">Loading crops…</div>
+</main>
+
+<script src="js/main.js"></script>
+<script src="js/buy.js"></script>
+</body>
+</html>

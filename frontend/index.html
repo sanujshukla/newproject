@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmex – Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+   
+</head>
+<body>
+<script>
+  // Kick out visitors who aren’t logged in
+  if (!localStorage.getItem('token'))
+   window.location.href = 'login.html';
+</script>
+
+<header>
+  <h1>Farmex</h1>
+  <nav>
+    <a href="sell.html">Sell Crop</a>
+    <a href="buy.html">Buy Crop</a>
+    <a href="aadhaar.html">Aadhaar Verify</a>
+    <a href="cart.html">cart </a>
+
+    <button id="logoutBtn">Logout</button>
+
+  </nav>
+
+</header>
+
+<main>
+  <h2>Welcome to Farmex!</h2>
+  <p>Buy fresh crops directly from farmers or sell your produce at fair prices.</p>
+ <div class="weather-widget">
+  <h3>Weather</h3>
+  <button id="showWeatherBtn">Show Weather</button>
+
+  <!-- Weather info hidden initially -->
+  <div id="weatherContent" style="display:none;">
+    <div class="weather-icon">☀️</div>
+    <div class="weather-city" id="weatherCity">--</div>
+    <div class="weather-temp" id="weatherTemp">--°C</div>
+    <div class="weather-desc" id="weatherDesc">--</div>
+    <div class="weather-humidity" id="weatherHumidity">--%</div>
+  </div>
+</div>
+
+</main>
+
+<script src="js/main.js"></script>
+ <script src="js/weather.js"></script>
+</body>
+</html>

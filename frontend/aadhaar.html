@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aadhaar Verification – Farmex</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>if (!localStorage.getItem('token')) window.location.href='login.html';</script>
+
+<header>
+  <h1>Aadhaar Verification</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="sell.html">Sell Crop</a>
+    <a href="buy.html">Buy Crop</a>
+    <button id="logoutBtn">Logout</button>
+  </nav>
+</header>
+
+<main>
+  <form id="aadhaarForm">
+    <label>Aadhaar Number</label>
+    <input type="text" id="aadhaarNumber" required>
+    <label>OTP</label>
+    <input type="text" id="aadhaarOtp" required>
+    <button type="submit">Verify</button>
+    <p id="aadhaarMsg"></p>
+  </form>
+</main>
+
+<script src="js/main.js"></script>
+<script>
+document.getElementById('aadhaarForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const number = document.getElementById('aadhaarNumber').value;
+  const otp = document.getElementById('aadhaarOtp').value;
+  const token = localStorage.getItem('token');
+
+  const res = await fetch('/api/auth/aadhaar-verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+    body: JSON.stringify({ aadhaar: number, otp })
+  });
+  const data = await res.json();
+  document.getElementById('aadhaarMsg').textContent = data.message || 'Verification complete';
+});
+</script>
+</body>
+</html>

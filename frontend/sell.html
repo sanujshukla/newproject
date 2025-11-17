@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sell Crop – Farmex</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>if (!localStorage.getItem('token')) window.location.href='login.html';</script>
+
+<header>
+  <h1>Sell Your Crop</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Crop</a>
+    <button id="logoutBtn">Logout</button>
+  </nav>
+</header>
+
+<main>
+  <form id="sellForm">
+    <label>Crop Name</label>
+    <input type="text" name="cropName" required>
+    <label>Quantity</label>
+    <input type="number" name="cropQty" required>
+    <label>Price (₹)</label>
+    <input type="number" name="cropPrice" required>
+    <select name="category" required>
+      <option value="">Select Category</option>
+      <option value="Grains">Grains</option>
+      <option value="Vegetables">Vegetables</option>
+      <option value="Fruits">Fruits</option>
+    </select>
+    <button type="submit">Add Crop</button>
+    <p id="sellMessage"></p>
+  </form>
+</main>
+
+<script src="./js/main.js"></script>
+<script src="./js/sell.js"></script>
+</body>
+</html>
