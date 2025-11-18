@@ -28,3 +28,34 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btn) btn.addEventListener('click', logout);
 });
 
+
+//ml part
+
+document.getElementById('cropForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    try {
+        const response = await fetch('http://127.0.0.1:5000/predict', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({
+                N: document.getElementById('N').value,
+                P: document.getElementById('P').value,
+                K: document.getElementById('K').value,
+                temperature: document.getElementById('temperature').value,
+                humidity: document.getElementById('humidity').value,
+                ph: document.getElementById('ph').value,
+                rainfall: document.getElementById('rainfall').value
+            })
+        });
+
+        const data = await response.json();
+        if(data.recommended_crop){
+            document.getElementById('result').innerText = `Recommended Crop: ${data.recommended_crop}`;
+        } else {
+            document.getElementById('result').innerText = `Error: ${data.error}`;
+        }
+    } catch (err) {
+        document.getElementById('result').innerText = `Error: ${err}`;
+    }
+});

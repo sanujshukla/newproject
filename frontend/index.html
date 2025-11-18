@@ -46,7 +46,21 @@
 </div>
 
 </main>
+<div id="croprecomendation">
+    <h1> Crop Recommendation</h1>
+    <form id="cropForm">
+        <input id="N" placeholder="Nitrogen (N)" required>
+        <input id="P" placeholder="Phosphorus (P)" required>
+        <input id="K" placeholder="Potassium (K)" required>
+        <input id="temperature" placeholder="Temperature (°C)" required>
+        <input id="humidity" placeholder="Humidity (%)" required>
+        <input id="ph" placeholder="Soil pH" required>
+        <input id="rainfall" placeholder="Rainfall (mm)" required>
+        <button type="submit">Get Recommended Crop</button>
+    </form>
 
+    <div id="result"></div>
+</div>
 <script src="js/main.js"></script>
  <script src="js/weather.js"></script>
 </body>

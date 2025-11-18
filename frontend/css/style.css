@@ -128,3 +128,85 @@ button:hover { background: #45a049; }
   margin: 5px 0;
 }
 
+
+
+input {
+    margin: 5px;
+    padding: 8px;
+}
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+#result {
+    margin-top: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+#croprecomendation {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    font-family: "Poppins", sans-serif;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+#croprecomendation h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2e7d32;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+#cropForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#cropForm input {
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #d4d4d4;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+#cropForm input:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 5px rgba(46, 125, 50, 0.4);
+    outline: none;
+}
+
+#cropForm button {
+    margin-top: 10px;
+    padding: 14px;
+    background: #2e7d32;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#cropForm button:hover {
+    background: #1b5e20;
+    transform: scale(1.03);
+}
+
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+

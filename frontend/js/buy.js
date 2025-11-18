@@ -8,9 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   loadCrops(); // Load crops on page load
 
-  // ============================================
-  // 1️⃣ CATEGORY FILTER
-  // ============================================
+  
+  //  CATEGORY FILTER
+
   categoryFilter.addEventListener('change', () => {
     const selectedCategory = categoryFilter.value;
 
@@ -21,9 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ============================================
-  // 2️⃣ SEARCH BAR FILTER
-  // ============================================
+  
+  //  SEARCH BAR FILTER 
+  
   searchBar.addEventListener('input', () => {
     const keyword = searchBar.value.toLowerCase();
 
@@ -34,9 +34,9 @@ document.addEventListener('DOMContentLoaded', () => {
     displayCrops(filtered);
   });
 
-  // ============================================
-  // 3️⃣ SORTING LOGIC
-  // ============================================
+  
+  //  SORTING LOGIC
+  
   sortOptions.addEventListener('change', () => {
     const option = sortOptions.value;
     let sorted = [...allCrops];
@@ -54,9 +54,9 @@ document.addEventListener('DOMContentLoaded', () => {
     displayCrops(sorted);
   });
 
-  // ============================================
-  // 4️⃣ LOAD ALL CROPS
-  // ============================================
+  
+  // LOAD ALL CROPS
+  
   async function loadCrops() {
     try {
       const res = await fetch('http://localhost:5000/api/products/get');
@@ -69,9 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ============================================
-  // 5️⃣ LOAD CROPS BY CATEGORY
-  // ============================================
+  
+  //  LOAD CROPS BY CATEGORY
+  
   async function loadCropsByCategory(category) {
     try {
       const res = await fetch(`http://localhost:5000/api/products/category/${category}`);
@@ -84,9 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ============================================
-  // 6️⃣ DISPLAY CROPS
-  // ============================================
+
+  //  DISPLAY CROPS
+
   function displayCrops(crops) {
     cropList.innerHTML = '';
 
@@ -114,10 +114,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+ 
+//  ADD TO CART (WORKING FRONTEND + BACKEND API CALL)
 
-// ====================================================================
-// ⭐ 7️⃣ ADD TO CART (WORKING FRONTEND + BACKEND API CALL)
-// ====================================================================
 async function addToCart(productId) {
   const token = localStorage.getItem("token");
 
@@ -148,9 +147,8 @@ async function addToCart(productId) {
 }
 
 
-// ====================================================================
-// 8️⃣ DELETE CROP
-// ====================================================================
+
+//  DELETE Crop
 async function deleteCrop(id) {
   if (!confirm("Are you sure you want to delete this crop?")) return;
 
